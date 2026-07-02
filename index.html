@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>de Pry Clinic — ราคา & คู่มือแนะนำลูกค้า</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Trirong:wght@300;500;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#FFFDF9;--cream2:#fdf3f5;--paper:#fff;--ink:#444444;--muted:#777777;--line:#f0dfe2;
+    --rose:#f28da3;--rose-d:#e06b86;--gold:#D4AF37;--gold-d:#a9851d;--shadow:0 6px 24px rgba(242,141,163,.10);
+    --serif:"Playfair Display","Trirong",Georgia,serif;--thai-serif:"Trirong","Playfair Display",Georgia,serif;
+    --sans:"Sarabun",-apple-system,"Segoe UI","Noto Sans Thai",Tahoma,sans-serif;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:var(--sans);font-size:18px;line-height:1.6;color:var(--ink);
+    background:radial-gradient(1200px 520px at 50% -120px,rgba(242,141,163,.13),transparent 60%),
+    radial-gradient(900px 500px at 100% 100%,rgba(212,175,55,.08),transparent 55%),var(--cream);background-attachment:fixed}
+  header{position:sticky;top:0;z-index:30;background:rgba(255,253,249,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 20px 13px}
+  header:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--rose),var(--gold))}
+  .hwrap{max-width:1120px;margin:0 auto}
+  .brand{font-family:var(--serif);font-size:12px;letter-spacing:5px;text-transform:uppercase;color:var(--rose-d);font-weight:500}
+  .brand:after{content:"";display:inline-block;width:30px;height:1px;background:var(--gold);vertical-align:middle;margin-left:10px;opacity:.8}
+  h1{margin:1px 0 0;font-family:var(--thai-serif);font-size:27px;font-weight:500}
+  .tagline{font-size:13px;color:var(--gold-d);margin-top:5px;font-weight:600;letter-spacing:.2px}
+  .sub{font-size:12.5px;color:var(--muted);margin-top:4px;font-style:italic}
+  .search{width:100%;margin-top:13px;padding:15px 18px;font-size:18px;font-family:var(--sans);border:1px solid var(--line);border-radius:4px;background:#fff;outline:none;transition:.2s}
+  .search:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(224,160,166,.15)}
+  .tabs{display:flex;gap:12px;margin-top:13px}
+  .tab{flex:1;text-align:center;padding:13px;border-radius:4px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:16px;cursor:pointer;color:var(--muted);transition:.2s}
+  .tab.on{background:linear-gradient(135deg,var(--rose-d),var(--gold));color:#fff;border-color:transparent;box-shadow:0 5px 16px rgba(201,127,135,.3)}
+  main{padding:20px;max-width:1120px;margin:0 auto}
+  .note-top{background:linear-gradient(135deg,#fff,var(--cream2));border:1px solid var(--line);border-left:3px solid var(--rose);border-radius:6px;padding:13px 16px;font-size:14px;color:#6b5f56;margin:8px 0 16px;font-style:italic}
+  .sec{margin:30px 0 10px;display:flex;align-items:center;gap:12px}
+  .sec .dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 4px rgba(0,0,0,.03)}
+  .sec .stxt{font-family:var(--thai-serif);font-size:23px;font-weight:500}
+  .sec .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:768px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);overflow:hidden;border-top:2px solid var(--accent,#e0a0a6);transition:.18s}
+  .card.open{box-shadow:0 12px 34px rgba(120,90,50,.16)}
+  .chead{padding:16px 18px;cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+  .nm{font-weight:700;font-size:18px;line-height:1.4}.help{font-size:14px;color:var(--muted);margin-top:4px}
+  .pr{font-family:var(--serif);font-weight:700;font-size:22px;white-space:nowrap;text-align:right;line-height:1.2;color:var(--gold-d)}
+  .caret{font-size:11px;color:var(--rose-d);margin-top:7px;text-align:right;letter-spacing:1px}
+  .cbody{display:none;padding:2px 18px 18px;border-top:1px solid var(--line);margin-top:2px}.card.open .cbody{display:block}
+  .blk{margin-top:14px}.lbl{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--gold-d);letter-spacing:1px;margin-bottom:5px}
+  .inc{font-size:15.5px;color:#52483f}.pros{margin:0;padding:0;list-style:none}
+  .pros li{font-size:15.5px;padding:4px 0 4px 26px;position:relative;color:#52483f}.pros li:before{content:"✦";position:absolute;left:0;color:var(--gold);font-weight:700}
+  .worth{background:linear-gradient(135deg,#fbf3e1,#fdf7ee);border:1px solid #ecd9ab;border-radius:6px;padding:11px 14px;font-size:15px;color:#8a6d12;font-weight:600}
+  .obar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:#fff;cursor:pointer;transition:.15s}
+  .obar:last-child{margin-bottom:0}
+  .obar.star{border-color:var(--gold);background:linear-gradient(135deg,#fff,#fdf7ea);box-shadow:0 3px 10px rgba(201,162,75,.14)}
+  .obar.open{box-shadow:0 6px 18px rgba(120,90,50,.13)}
+  .obar .ol{font-weight:600;font-size:15.5px;color:var(--ink)}
+  .obar .ol .dv{color:var(--rose-d);font-size:12px;font-weight:600;margin-left:5px}
+  .obar .op{font-family:var(--serif);font-weight:700;font-size:20px;color:var(--gold-d);white-space:nowrap}
+  .obar .odet{flex-basis:100%;display:none;font-size:14px;color:#6b5f56;line-height:1.6;margin-top:7px;padding-top:9px;border-top:1px dashed var(--line)}
+  .obar.open .odet{display:block}
+  .say{background:linear-gradient(135deg,#fdf0f1,#fff8f4);border-left:3px solid var(--rose);border-radius:6px;padding:13px 15px;font-size:16px;color:#7a4f55;margin-top:14px;line-height:1.65}
+  .say b{font-family:var(--serif);color:var(--rose-d);font-style:italic}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 11px;border-radius:30px;margin-left:8px;vertical-align:middle;letter-spacing:.5px;border:1px solid transparent}
+  .b-star{background:#fbf3e1;color:var(--gold-d);border-color:#ecd9ab}.b-new{background:#fdf0f1;color:var(--rose-d);border-color:#f0d2d5}.b-warn{background:#fdeee9;color:#b5683f;border-color:#f1d6c8}
+  .cfg{background:linear-gradient(135deg,#fff,var(--cream2));border:1px solid var(--line);border-radius:10px;padding:18px;position:relative;margin-bottom:6px}
+  .cfg:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--rose),var(--gold))}
+  .cfg-q{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--gold-d);letter-spacing:.8px;margin:14px 0 8px}.cfg-q:first-child{margin-top:4px}
+  .opts{display:flex;flex-wrap:wrap;gap:9px}
+  .opt{padding:11px 16px;border-radius:30px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;font-size:15px;color:#6b5f56;transition:.15s;display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+  .opt small{font-weight:400;font-size:11.5px;color:var(--muted)}
+  .opt.on{background:linear-gradient(135deg,var(--rose-d),var(--gold));color:#fff;border-color:transparent;box-shadow:0 5px 15px rgba(201,127,135,.28)}.opt.on small{color:rgba(255,255,255,.85)}
+  .opt.dis{opacity:.32;pointer-events:none;text-decoration:line-through}
+  .cfg-res{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;border-top:2px solid var(--rose)}
+  .cfg-res .rnm{font-weight:700;font-size:18px}.cfg-res .rpr{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--gold-d);margin:4px 0}.cfg-res .rwho{font-size:15px;color:#52483f}
+  .sumline{font-weight:600;font-size:15.5px;color:var(--ink);background:#fbf5ec;border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-top:14px}
+  .sumline b{font-family:var(--serif);color:var(--gold-d);font-size:19px}
+  .meso-wrap{background:linear-gradient(135deg,#fff,var(--cream2));border:1px solid var(--line);border-radius:10px;padding:18px 18px 20px;margin:8px 0 6px;position:relative}
+  .meso-wrap:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--rose),var(--gold))}
+  .meso-title{font-family:var(--thai-serif);font-weight:500;font-size:21px}.meso-hint{font-size:14px;color:var(--muted);margin:3px 0 14px;font-style:italic}
+  .meso-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(min-width:768px){.meso-grid{grid-template-columns:1fr 1fr 1fr}}
+  .meso{background:#fff;border:1px solid var(--line);border-radius:8px;padding:15px;cursor:pointer;transition:.18s}
+  .meso.on{border-color:var(--rose);box-shadow:0 8px 22px rgba(224,160,166,.25);transform:translateY(-2px)}
+  .meso .mi{font-size:28px}.meso .mn{font-weight:700;font-size:16.5px;margin-top:5px}.meso .mf{font-size:14px;color:var(--muted);margin-top:3px}
+  .meso .msay{display:none;font-size:14.5px;color:#7a4f55;background:#fdf0f1;border-radius:6px;padding:9px 11px;margin-top:11px;line-height:1.6}.meso.on .msay{display:block}
+  .empty{text-align:center;color:var(--muted);padding:60px 0;font-size:18px;font-style:italic}.hide{display:none!important}
+  .lane{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin:16px 0;overflow:hidden;box-shadow:var(--shadow)}
+  .lane-h{color:#fff;padding:17px 20px;font-family:var(--thai-serif);font-weight:500;font-size:21px;background:linear-gradient(120deg,#f28da3,#D4AF37);text-shadow:0 1px 2px rgba(0,0,0,.12)}
+  .lane-b{padding:8px 20px 18px}.step{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:flex-start}.step:last-child{border-bottom:none}
+  .stg{flex:0 0 96px;font-family:var(--serif);font-size:13px;font-weight:700;color:var(--gold-d);padding-top:3px}
+  .stbody{flex:1}.stnm{font-weight:600;font-size:16.5px}.stpr{font-family:var(--serif);font-weight:700;color:var(--gold-d);margin-left:8px;font-size:17px}.stnote{font-size:14px;color:var(--muted);margin-top:2px}
+  .script{background:linear-gradient(135deg,#fdf0f1,#fff8f4);border-left:3px solid var(--rose);border-radius:6px;padding:13px 16px;margin:12px 0 4px;font-size:15.5px;color:#7a4f55;line-height:1.65}.script b{font-family:var(--serif);color:var(--rose-d);font-style:italic}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}footer .fb{font-family:var(--serif);letter-spacing:3px;text-transform:uppercase;color:var(--rose-d);font-size:13px}
+  /* ===== ใบเสนอราคา (quote builder) ===== */
+  body{padding-bottom:86px}
+  .prcol{display:flex;flex-direction:column;align-items:flex-end}
+  .addq{appearance:none;border:1px solid var(--rose);background:#fff;color:var(--rose-d);font-family:var(--sans);font-weight:700;font-size:13px;padding:6px 12px;border-radius:30px;cursor:pointer;transition:.15s;white-space:nowrap;line-height:1.1}
+  .addq:hover,.addq:active{background:var(--rose);color:#fff}
+  .chead .addq{margin-top:9px}
+  .obar .addq{flex:0 0 auto;padding:5px 11px}
+  .addq.big{display:block;width:100%;font-size:16px;padding:13px;margin-top:15px;background:linear-gradient(135deg,var(--rose-d),var(--gold));color:#fff;border:none;box-shadow:0 6px 16px rgba(201,127,135,.3)}
+  .qdock{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:40;width:100%;max-width:1120px;background:linear-gradient(135deg,var(--rose-d),var(--gold));color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 24px;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 -6px 24px rgba(120,90,50,.2);border-radius:16px 16px 0 0}
+  .qdock .qt{font-family:var(--serif);font-size:20px;white-space:nowrap}
+  .qmask{position:fixed;inset:0;background:rgba(60,40,30,.42);z-index:45;backdrop-filter:blur(2px)}
+  .qpanel{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:46;width:100%;max-width:1120px;max-height:82vh;overflow:auto;background:var(--cream);border-radius:18px 18px 0 0;padding:24px 24px 30px;box-shadow:0 -12px 44px rgba(0,0,0,.28)}
+  .qpanel:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--rose),var(--gold))}
+  .qpanel h3{font-family:var(--thai-serif);font-weight:500;font-size:24px;margin:6px 0 2px}
+  .qpanel .ph{font-size:13px;color:var(--muted);font-style:italic;margin-bottom:14px}
+  .qrow{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}
+  .qrow .qn{flex:1;font-weight:600;font-size:16px;color:var(--ink)}
+  .qrow .qp{font-family:var(--serif);font-weight:700;color:var(--gold-d);font-size:18px;white-space:nowrap}
+  .qrow .qx{appearance:none;border:none;background:#fdeee9;color:#b5683f;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:13px;font-weight:700;flex:0 0 auto}
+  .qempty{text-align:center;color:var(--muted);padding:34px 0;font-style:italic}
+  .qtotal{font-size:17px;color:var(--ink);text-align:right;margin-top:18px;padding-top:14px;border-top:2px solid var(--gold)}.qtotal b{font-family:var(--serif);color:var(--gold-d);font-size:28px;margin-left:6px}
+  .qacts{display:flex;gap:12px;margin-top:20px}
+  .qbtn{flex:1;text-align:center;padding:15px;border-radius:10px;font-weight:700;font-size:16px;cursor:pointer;border:1px solid var(--line);background:#fff;color:#6b5f56;transition:.15s}
+  .qbtn.prim{flex:1.4;background:linear-gradient(135deg,var(--rose-d),var(--gold));color:#fff;border:none;box-shadow:0 6px 16px rgba(201,127,135,.3)}
+  .qclose{text-align:center;margin-top:16px;color:var(--muted);font-size:14px;cursor:pointer}
+  .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(16px);background:#3a2f28;color:#fff;padding:12px 24px;border-radius:30px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div class="brand">de Pry Clinic · เดอไภช์คลินิก</div>
+  <h1>ราคา &amp; คู่มือแนะนำลูกค้า</h1>
+  <div class="tagline">หมอ Time ทำเองทุกหัตถการ · ผลเป็นธรรมชาติ ไม่โป๊ะ · ยาแท้ตรวจสอบได้</div>
+  <div class="sub">เลือกต่อเป็นขั้น → ได้รายการ + ราคาเป๊ะ + ประโยคพร้อมพูด · อัปเดต 2026-06-03</div>
+  <input class="search" id="q" placeholder="🔍 ค้นหา… โบ / ฟิลเลอร์ / ร้อยไหม / ขาว / หลุมสิว / ลดน้ำหนัก">
+  <div class="tabs">
+    <div class="tab on" id="tabFlow" onclick="setView('flow')">🧭 ลูกค้ากังวลเรื่อง…</div>
+    <div class="tab" id="tabCat" onclick="setView('cat')">📂 ดูราคาทั้งหมด</div>
+    <div class="tab" id="tabPride" onclick="setView('pride')">🏳️‍🌈 Pride Month</div>
+  </div>
+</div></header>
+<main><div id="viewFlow"></div><div id="viewCat" class="hide"></div><div id="viewPride" class="hide"></div><div class="empty hide" id="empty">ไม่พบรายการที่ค้นหา</div></main>
+<footer>de Pry Clinic · เดอไภช์คลินิก พิษณุโลก · หมอ Time (ดร.นพ.ณธธรรมภ์)<br><span class="fb">LINE @depryclinic</span></footer>
+
+<!-- ===== ใบเสนอราคา ===== -->
+<div id="qmask" class="qmask hide" onclick="toggleQ()"></div>
+<div id="qpanel" class="qpanel hide">
+  <h3>🧾 ใบเสนอราคาลูกค้า</h3>
+  <div class="ph">รายการที่เลือกไว้ — กด ✕ เอาออก · กดคัดลอกส่งให้ลูกค้าทางไลน์ได้เลย</div>
+  <div id="qlist"></div>
+  <div class="qtotal" id="qtotal"></div>
+  <div class="qacts">
+    <div class="qbtn" onclick="clearQ()">🗑 ล้างทั้งหมด</div>
+    <div class="qbtn prim" onclick="copyQ()">📋 คัดลอกเป็นข้อความ</div>
+  </div>
+  <div class="qclose" onclick="toggleQ()">ปิด ▾</div>
+</div>
+<div id="qdock" class="qdock hide" onclick="toggleQ()"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+const COLOR={"💉 โบท็อกซ์ (Botox)":"#9b7bd4","💧 ฟิลเลอร์ (Filler)":"#e0a0a6","💉 ฉีดยกหน้า (คอลลาเจน)":"#c9a24b","🪡 ร้อยไหม":"#4fa89a","🤍 ผิวขาวใส / IV / เลเซอร์":"#6aa6cf","💠 หลุมสิว":"#7aa86a","🏋️ หุ่น / ลดน้ำหนัก":"#dd9a5e","🧪 เมโส / Booster":"#c585b8"};
+function cc(c){return COLOR[c]||"#c97f87";}
+function baht(n){return n.toLocaleString('en-US');}
+/* แปลงราคา string → ตัวเลข (รองรับ "เริ่ม 3,990" / "+490" / "1,990 /ครั้ง") */
+function num(s){const m=String(s).replace(/[, ]/g,'').match(/\d+/);return m?parseInt(m[0],10):0;}
+function qesc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+/* ปุ่มใส่ใบเสนอราคา (compact = ➕ / full = มีข้อความ) */
+function qbtn(nm,pr,txt){return `<button class="addq" data-nm="${qesc(nm)}" data-pr="${pr}" title="ใส่ใบเสนอราคา" onclick="event.stopPropagation();addQ(this.dataset.nm,+this.dataset.pr)">${txt||'➕'}</button>`;}
+
+/* ===== MESO (ใช้ทั้ง picker + เมโสแถมในโบ) ===== */
+const MESO=[
+ {i:"💧",n:"VitraShine (PDRN)",f:"ผิวฉ่ำ ฟื้นฟู หน้าใส",say:"ลูกค้าผิวโทรม อยากฉ่ำเด้ง → \"ตัวนี้ผิวฉ่ำเด้ง ฟื้นผิวเลยค่ะ\""},
+ {i:"✨",n:"Alpha-arbutin",f:"หน้าใส ลดฝ้า/กระ จุดด่างดำ",say:"ลูกค้าหน้าหมอง มีฝ้ากระ → \"ตัวนี้เน้นกระจ่างใส ลดฝ้ากระค่ะ\""},
+ {i:"🔥",n:"Bromi Ultra",f:"สลายไขมัน หน้าเรียว ลดเหนียง",say:"ลูกค้าอยากหน้าเรียว → \"ตัวนี้สลายไขมัน หน้าเรียวขึ้นค่ะ\""},
+ {i:"🌿",n:"Aczero",f:"สิวอักเสบ",say:"ลูกค้าเป็นสิวอักเสบเยอะ → \"ตัวนี้ลดสิวอักเสบค่ะ\""},
+ {i:"💆",n:"Facial หน้าฉ่ำ",f:"บำรุงผ่อนคลาย หน้าสดชื่น",say:"ลูกค้าอยากผ่อนคลาย → \"ทรีตเมนต์บำรุงผิวสดใสค่ะ\""},
+];
+
+/* ===== BOTOX: ยูนิต → ยี่ห้อ → เมโส(ถ้ามี) → สรุป ===== */
+const BTX_UNITS=[{k:"50u",l:"50 ยูนิต",d:"ริ้วรอยจุดเดียว + เมโสแถม"},{k:"100u",l:"100 ยูนิต",d:"ริ้วรอย 2 จุด / ลดกราม"},{k:"150u",l:"150 ยูนิต",d:"กราม/ริ้วรอยหลายจุด"},{k:"bundle",l:"⭐ แพ็ก Bundle",d:"2 จุด + IPL + เมโสแถม"},{k:"prepay",l:"🔒 จองเก็บ ×2 รอบ",d:"ฉีด 2 ครั้ง/ปี ล็อกราคา"}];
+const BTX_BRANDS=[
+ {k:"HUTOX",l:"HUTOX 🇰🇷",who:"เกาหลีแท้ คุ้มสุด — ตัวแนะนำหลัก",pr:{"50u":2999,"100u":4999,"150u":null,bundle:5999,prepay:8999}},
+ {k:"Renevox",l:"Renevox 🇰🇷 (โบม่วง)",who:"เกาหลี entry-mid ราคารับได้",pr:{"50u":3190,"100u":5490,"150u":null,bundle:6490,prepay:null}},
+ {k:"Nabota",l:"Nabota 🇰🇷 (พรีเมียมเกาหลี)",who:"โบเกาหลีตัวพรีเมียม คุณภาพสูง อยู่ทน",pr:{"50u":3490,"100u":5990,"150u":7500,bundle:7490,prepay:11900}},
+ {k:"Allergan",l:"Allergan 🇺🇸",who:"พรีเมียมสุด เน้นแบรนด์ + แถม IV ขาว",pr:{"50u":null,"100u":16900,"150u":null,bundle:17900,prepay:null}},
+];
+let btxU="bundle",btxB="HUTOX",btxM=0;
+function btxPrice(u,b){const x=BTX_BRANDS.find(v=>v.k===b);return x?x.pr[u]:null;}
+function renderBtx(){
+  if(!btxPrice(btxU,btxB))btxB="HUTOX";
+  const unitOpts=BTX_UNITS.map(u=>`<div class="opt ${u.k===btxU?'on':''}" onclick="btxU='${u.k}';renderBtx()">${u.l}<small>${u.d}</small></div>`).join("");
+  const brandOpts=BTX_BRANDS.map(b=>{const has=b.pr[btxU];return `<div class="opt ${b.k===btxB?'on':''} ${has?'':'dis'}" onclick="${has?`btxB='${b.k}';renderBtx()`:''}">${b.l}${has?'':' <small>—</small>'}</div>`;}).join("");
+  const br=BTX_BRANDS.find(x=>x.k===btxB),u=BTX_UNITS.find(x=>x.k===btxU),price=btxPrice(btxU,btxB);
+  const hasMeso=(btxU==="50u"||btxU==="bundle");
+  let mesoStep="";
+  if(hasMeso) mesoStep=`<div class="cfg-q">3️⃣ เลือกเมโสที่แถม (ฟรี 1 ขวด)</div><div class="opts">${MESO.map((m,i)=>`<div class="opt ${i===btxM?'on':''}" onclick="btxM=${i};renderBtx()">${m.i} ${m.n}</div>`).join("")}</div>`;
+  // สรุปรายการ
+  const items=[`โบ ${br.l.replace(/ \(.*\)/,'')} ${u.l.replace(/[⭐🔒] /,'')}`];
+  if(hasMeso)items.push(`เมโส ${MESO[btxM].n}`);
+  if(btxU==="bundle")items.push("เลเซอร์ IPL 1 ครั้ง");
+  if(btxB==="Allergan"&&(btxU==="100u"||btxU==="bundle"))items.push("Lumimax IV 2 ครั้ง (ผิวขาว)");
+  if(btxU==="prepay")items.push("ฉีด 2 ครั้ง/ปี + Lumimax 1 ครั้ง/รอบ + ล็อกราคา");
+  const sum=`<div class="sumline">📋 รายการ: ${items.join(" + ")} = <b>${baht(price)} บาท</b></div>`;
+  const sayLine=btxU==="prepay"
+    ?`โบ${br.l.replace(/🇰🇷|🇺🇸|\(.*\)/g,'').trim()}ฉีดทุก 6 เดือนอยู่แล้ว จองเก็บเลยดีกว่าค่ะ ล็อกราคาทั้งปี ${baht(price)} แถม IV ขาวด้วยนะคะ`
+    :`โบ ${br.l.replace(/🇰🇷|🇺🇸|\(.*\)/g,'').trim()} ${u.l.replace(/[⭐🔒] /,'')}${hasMeso?' + เมโส '+MESO[btxM].n:''} ราคา ${baht(price)} ค่ะ`;
+  window._pendBtx={nm:`โบ ${br.l.replace(/[🇰🇷🇺🇸]/g,'').replace(/\(.*\)/,'').trim()} ${u.l.replace(/[⭐🔒] /,'')}${hasMeso?' + เมโส '+MESO[btxM].n:''}`,pr:price};
+  const res=`<div class="cfg-res"><div class="rnm">โบ ${br.l} · ${u.l.replace(/[⭐🔒] /,'')}</div>
+    <div class="rpr">${baht(price)} บาท</div><div class="rwho">👤 ${br.who}</div>
+    ${sum}<div class="say">🗣 <b>พูดว่า</b> "${sayLine}"</div>
+    <button class="addq big" onclick="addQ(_pendBtx.nm,_pendBtx.pr)">➕ เพิ่มลงใบเสนอราคา</button></div>`;
+  document.getElementById("btxBox").innerHTML=`<div class="cfg-q">1️⃣ เลือกจำนวน / รูปแบบ</div><div class="opts">${unitOpts}</div><div class="cfg-q">2️⃣ เลือกยี่ห้อ</div><div class="opts">${brandOpts}</div>${mesoStep}${res}`;
+}
+
+/* ===== FILLER: ตัว → รูปแบบ → (WOW/อัปโบ หรือ Xeomin) → สรุปราคารวม ===== */
+const WOW=["Vitaran-i 1cc (ผิวเด้งฉ่ำ)","Thermatix 300 shots","Lumimax IV 1 ครั้ง"];
+const XEO=[{l:"ไม่เพิ่ม Xeomin",add:0},{l:"+ Xeomin 50u",add:6900},{l:"+ Xeomin 100u",add:12900}];
+const FIL=[
+ {k:"Misfil",l:"Misfil 🇰🇷",tier:"Good เริ่มต้น",help:"เติมร่อง/ปรับรูปหน้า ไม่บวม",pros:["ฟิลเลอร์ดอกไม้ ไม่บวม","ราคาน่ารัก"],say:"ตัวเริ่มต้นเกาหลี ไม่บวมค่ะ แพ็ก 2cc แถมโบ 100u",
+  forms:[{k:"s",l:"เดี่ยว /cc",base:5900,inc:"ราคาต่อ cc"},{k:"p",l:"⭐ แพ็ก 2cc",base:9900,inc:"2cc + แถมโบ HUTOX 100u (ฟรี)"}]},
+ {k:"Volifil",l:"⭐ Volifil 🇰🇷",tier:"Better แนะนำ",help:"ปรับรูปหน้า/เติมร่อง หมอแนะนำสุด",worth:"3cc พอดี + แถมโบ = ขายดีสุด",pros:["เกาหลีตัวท็อป","3cc พอดี ไม่บวม","เห็นผลทันที + แถมโบ"],say:"ตัวนี้คนเลือกเยอะสุดค่ะ เกาหลีตัวท็อป 3cc พอดี เห็นผลเลย แถมโบ 100u",
+  forms:[{k:"s",l:"เดี่ยว /cc",base:7900,inc:"ราคาต่อ cc"},{k:"p",l:"⭐ แพ็ก 2+1cc (3cc)",base:15800,inc:"3cc + แถมโบ HUTOX 100u (ฟรี)"}]},
+ {k:"Restylane",l:"Restylane 🇸🇪",tier:"Best พรีเมียม",help:"พรีเมียมสวีเดน เชี่ยวชาญใต้ตา",pros:["สวีเดน อย.แท้ อยู่ทน","ใต้ตา Vital Light ไม่เป็นก้อน","เนียนรับประกัน 1 เดือน"],say:"ใต้ตาพี่ต้องตัวนี้ค่ะ Restylane สวีเดน ไม่เป็นก้อน รับประกันเนียนด้วย",
+  forms:[{k:"s",l:"เดี่ยว /cc",base:12900,inc:"ราคาต่อ cc"},{k:"p",l:"Signature 2cc",base:22900,inc:"2cc + โบ Nabota 100u + เนียนรับประกัน 1 เดือน",wow:1,allergan:1}]},
+ {k:"Belotero",l:"Belotero 🇩🇪",tier:"glass skin ฉ่ำวาว",help:"ผิวฉ่ำวาว glass skin แบรนด์ดัง",pros:["สายฉ่ำวาว","ขายง่าย แบรนด์ดัง"],say:"สายผิวฉ่ำวาวต้องตัวนี้ค่ะ 1 แถม 1 จากปกติ 25,800",
+  forms:[{k:"s",l:"1 กล่อง",base:12900,inc:"+ เมโส 1 ขวด",xeo:1},{k:"p",l:"⭐ 1 แถม 1",base:17999,inc:"2 กล่อง + เมโส",xeo:1}]},
+ {k:"Collaju",l:"Collaju 🇰🇷",tier:"คอลลาเจน",help:"ร่องลึก/แก้มตอบ เนียนธรรมชาติ คนกลัวบวม",pros:["คอลลาเจน เนียนธรรมชาติ","ไม่บวมเป็นก้อน"],say:"ถ้ากลัวบวม ตัวนี้คอลลาเจนค่ะ 1 แถม 1 จาก 50,000 เหลือ 25,999",
+  forms:[{k:"s",l:"เดี่ยว",base:19999,inc:"+ Thermatix"},{k:"p",l:"⭐ 1 แถม 1",base:25999,inc:"2 กล่อง + Thermatix"}]},
+];
+let filK="Volifil",filF="p",filWow=0,filAlg=false,filXeo=0;
+function renderFil(){
+  const f=FIL.find(x=>x.k===filK); if(!f.forms.find(x=>x.k===filF))filF=f.forms[0].k;
+  const form=f.forms.find(x=>x.k===filF);
+  const tierOpts=FIL.map(x=>`<div class="opt ${x.k===filK?'on':''}" onclick="filK='${x.k}';filF='p';filAlg=false;filXeo=0;renderFil()">${x.l}<small>${x.tier}</small></div>`).join("");
+  const formOpts=f.forms.map(x=>`<div class="opt ${x.k===filF?'on':''}" onclick="filF='${x.k}';renderFil()">${x.l}<small>${baht(x.base)} บาท</small></div>`).join("");
+  let extra="",total=form.base,items=[`${f.l.replace(/⭐ /,'')} ${form.l.replace(/⭐ /,'')}`];
+  items.push(form.inc);
+  if(form.wow){
+    extra+=`<div class="cfg-q">3️⃣ เลือกของแถม WOW 1 อย่าง</div><div class="opts">${WOW.map((w,i)=>`<div class="opt ${i===filWow?'on':''}" onclick="filWow=${i};renderFil()">${w}</div>`).join("")}</div>`;
+    items.push("WOW: "+WOW[filWow]);
+    extra+=`<div class="cfg-q">4️⃣ อัปโบเป็น Allergan? (+13,900)</div><div class="opts">
+      <div class="opt ${!filAlg?'on':''}" onclick="filAlg=false;renderFil()">ใช้ Nabota (รวมแล้ว)</div>
+      <div class="opt ${filAlg?'on':''}" onclick="filAlg=true;renderFil()">อัป Allergan +13,900</div></div>`;
+    if(filAlg){total+=13900;items.push("อัปโบ Allergan");}
+  }
+  if(form.xeo){
+    extra+=`<div class="cfg-q">3️⃣ เสริมโบเยอรมัน Xeomin?</div><div class="opts">${XEO.map((x,i)=>`<div class="opt ${i===filXeo?'on':''}" onclick="filXeo=${i};renderFil()">${x.l}${x.add?'<small>+'+baht(x.add)+'</small>':''}</div>`).join("")}</div>`;
+    if(filXeo){total+=XEO[filXeo].add;items.push(XEO[filXeo].l);}
+  }
+  const body=[];
+  body.push(`<div class="blk"><div class="lbl">ช่วยอะไร</div><div class="inc">${f.help}</div></div>`);
+  if(f.pros)body.push(`<div class="blk"><div class="lbl">ข้อดี</div><ul class="pros">${f.pros.map(p=>`<li>${p}</li>`).join("")}</ul></div>`);
+  if(f.worth)body.push(`<div class="blk"><div class="worth">คุ้มยังไง — ${f.worth}</div></div>`);
+  const unit=(filF==="s"&&form.l.includes("/cc"))?" /cc":"";
+  const sum=`<div class="sumline">📋 รายการ: ${items.join(" + ")} = <b>${baht(total)} บาท${unit}</b></div>`;
+  body.push(sum);
+  body.push(`<div class="say">🗣 <b>พูดว่า</b> "${f.say}"</div>`);
+  window._pendFil={nm:`${f.l.replace('⭐ ','')} · ${form.l.replace('⭐ ','')}${(form.wow&&filAlg)?' +อัปโบ Allergan':''}${(form.xeo&&filXeo)?' '+XEO[filXeo].l:''}${unit}`,pr:total};
+  body.push(`<button class="addq big" onclick="addQ(_pendFil.nm,_pendFil.pr)">➕ เพิ่มลงใบเสนอราคา</button>`);
+  document.getElementById("filBox").innerHTML=`<div class="cfg-q">1️⃣ เลือกตัวฟิลเลอร์</div><div class="opts">${tierOpts}</div><div class="cfg-q">2️⃣ เลือกรูปแบบ</div><div class="opts">${formOpts}</div>${extra}<div class="cfg-res"><div class="rnm">${f.l} · ${form.l.replace(/⭐ /,'')}</div><div class="rpr">${baht(total)} บาท${unit}</div>${body.join("")}</div>`;
+}
+
+/* ===== SexySlim GLP-1: เลือกโดสที่ฉีดเดือนนั้น → ราคา/เดือนเป๊ะ (ladder — ทุกคนเริ่ม 2.5mg ไต่ขึ้น) ===== */
+const SLIM=[{k:"a",l:"2.5mg",sub:"เริ่มทุกคน · เดือน 1",p:"7,900"},{k:"b",l:"5mg",sub:"เดือน 2 / เป้าหมายคนผอม",p:"14,900"},{k:"c",l:"7.5mg",sub:"เดือน 3 / เป้าหมายกลาง",p:"21,900"},{k:"d",l:"10mg",sub:"maintenance · คนหนัก 100kg+",p:"28,900"}];
+let slimW="a";
+function renderSlim(){
+  const opts=SLIM.map(s=>`<div class="opt ${s.k===slimW?'on':''}" onclick="slimW='${s.k}';renderSlim()">${s.l}<small>${s.sub}</small></div>`).join("");
+  const s=SLIM.find(x=>x.k===slimW);
+  window._pendSlim={nm:`SexySlim ${s.l} (${s.sub}) /เดือน`,pr:num(s.p)};
+  document.getElementById("slimBox").innerHTML=`<div class="cfg-q">💉 SexySlim (GLP-1) — เลือกโดสที่ฉีดเดือนนี้ <small style="font-weight:400">(ทุกคนเริ่ม 2.5mg แล้วไต่ขึ้น · น้ำหนักกำหนดแค่โดสเป้าหมาย)</small></div><div class="opts">${opts}</div>
+    <div class="cfg-res"><div class="rnm">SexySlim ${s.l} <span class="badge b-warn">⚠ ต้องแพทย์</span></div>
+    <div class="rpr">${s.p} /เดือน</div>
+    <div class="blk"><div class="lbl">แพ็กคุ้มกว่า</div><div class="inc">2 เดือน 20,900 (+IV 3 ครั้ง) · 3 เดือน 39,900 (+IV 3 ครั้ง)</div></div>
+    <div class="blk"><div class="lbl">สำคัญ</div><div class="inc">⚠️ แพทย์ดูแล + เซ็นใบยินยอม · เริ่ม 2.5mg ทุกคน ไต่ขึ้นทุกเดือน · ไม่การันตีผล</div></div>
+    <div class="say">🗣 <b>พูดว่า</b> "ตัวนี้หมอประเมินก่อนนะคะ ทุกคนเริ่มที่ 2.5mg เดือนละ 7,900 แล้วค่อยปรับขึ้นตามที่หมอดู ดูแลโดยแพทย์ เดี๋ยวพาไปคุยกับหมอค่ะ"</div>
+    <button class="addq big" onclick="addQ(_pendSlim.nm,_pendSlim.pr)">➕ เพิ่มลงใบเสนอราคา</button></div>`;
+}
+
+/* ===== DATA การ์ด (หมวดที่เหลือ — ไม่มีต้นทุน/margin) ===== */
+const ITEMS=[
+ {c:"💉 ฉีดยกหน้า (คอลลาเจน)",n:"⭐ Sculptra 2 ขวด 🇫🇷",p:"30,000",b:"star",help:"คอลลาเจนยกทั้งหน้า ธรรมชาติ อยู่ ~2 ปี",inc:"Sculptra 2 ขวด + แถม Lumimax IV (ผิวขาว) 3 ครั้ง",worth:"โชว์ผลทันทีทีละข้าง + ไม่ต้องนวด + แถม IV ขาว 3 ครั้ง",pros:["ยกหน้าด้วยคอลลาเจนตัวเอง","หมอโชว์ผลทีละข้างให้ดู","ไม่ต้องนวด ไม่เป็นก้อน","แถมผิวขาว 3 ครั้ง"],say:"\"Sculptra ยกหน้าด้วยคอลลาเจนตัวเองค่ะ หมอโชว์ผลให้ดูทีละข้าง ไม่ต้องนวด อยู่ 2 ปี แถมผิวขาว 3 ครั้งด้วยนะคะ\""},
+ {c:"💉 ฉีดยกหน้า (คอลลาเจน)",n:"Sculptra 1 ขวด 🇫🇷",p:"16,999",help:"ลองคอลลาเจนยกหน้า เริ่มต้น",say:"\"เริ่ม 1 ขวดก่อนได้ค่ะ แต่หมอแนะนำ 2 ขวดเห็นผลชัดกว่านะคะ\""},
+ {c:"💉 ฉีดยกหน้า (คอลลาเจน)",n:"Karisma 1 กล่อง 🇮🇹",p:"19,999",help:"คอลลาเจนอิตาลี หน้าฉ่ำใน 1–2 วัน",pros:["Rh Collagen อิตาลี","หน้าฉ่ำเร็ว 1-2 วัน","ร่องแก้ม/ใต้ตา/หน้าผากตื้น"],say:"\"คอลลาเจนอิตาลีค่ะ หน้าฉ่ำใน 1-2 วัน ร่องแก้ม/ใต้ตาดูอิ่มขึ้น\""},
+ {c:"💉 ฉีดยกหน้า (คอลลาเจน)",n:"Karisma 2 แถม 1 🇮🇹",p:"39,998",help:"คอลลาเจนอิตาลี 3 กล่อง",worth:"ได้ 3 กล่อง จ่าย 2",say:"\"คุ้มสุดค่ะ 2 แถม 1 ได้ 3 กล่อง บำรุงได้ทั้งหน้า\""},
+ {c:"💉 ฉีดยกหน้า (คอลลาเจน)",n:"Profhilo 🇮🇹",p:"เริ่ม 16,900",help:"ยกหน้า BAP 5 จุด ผิวฉ่ำ",opts:[{l:"เดี่ยว 1 กล่อง",p:"16,900",d:"BAP 5 จุด 1 กล่อง — ลองก่อน"},{l:"⭐ คอร์ส 2 กล่อง",p:"29,900",s:1,d:"2 กล่อง เห็นผลยกชัดกว่า — คุ้มกว่า"}]},
+ {c:"🪡 ร้อยไหม",n:"⭐ ร้อยไหม TightFace 8 เส้น",p:"8,999",b:"star",help:"ยกกระชับ/หน้าเรียว เห็นผลเร็ว เหมาะคนรีบใช้หน้า",inc:"ไหม 8 เส้น + แถมโบ HUTOX 100u · ราคาเดียวจบ รวมยาชา/ค่ามือ/ติดตามผล",worth:"Best Seller! ราคาเดียวจบ ไม่บวกเพิ่ม + แถมโบ 100u",pros:["เข้าที่เร็ว 7–10 วัน รูปหน้าชัด","ยกได้จริงกว่าเครื่อง","เหมาะคนรีบสวย มีงาน","ราคาเดียวจบ ไม่บวกเพิ่ม"],say:"\"ร้อยไหมเห็นผลเร็วค่ะ 7-10 วันเข้าที่ ยกได้กว่าเครื่อง เหมาะถ้าพี่รีบใช้หน้า ราคาเดียวจบ 8,999 แถมโบด้วยนะคะ\""},
+ {c:"🪡 ร้อยไหม",n:"➕ Painless — ทำแบบไม่เจ็บ",p:"+490",b:"new",help:"ตัวเลือกทำไม่เจ็บ (ยาชาเฉพาะทางโดยแพทย์)",worth:"เพิ่มนิดเดียว ทำสบายไม่เจ็บ",say:"\"ถ้าพี่กลัวเจ็บ มีตัวเลือกทำแบบไม่เจ็บ เพิ่มแค่ 490 หมอใช้ยาชาเฉพาะทาง เกือบไม่รู้สึกเลยค่ะ\""},
+ {c:"🤍 ผิวขาวใส / IV / เลเซอร์",n:"⭐ บันเดิล ขาว in&out",p:"เริ่ม 3,990",b:"star",help:"ผิวขาวกระจ่าง — กลูต้า IV (จากใน) + เลเซอร์ Q-switch (จากนอก)",opts:[{l:"เริ่มลอง · Lumimax 3 + Q-switch 3",p:"3,990",d:"กลูต้า IV (ผิวขาว) 3 ครั้ง + เลเซอร์ Q-switch หน้าใส 3 ครั้ง — เหมาะลองก่อน"},{l:"⭐ คุ้มสุด · 5 + 5 ครั้ง",p:"6,900",s:1,d:"Lumimax 5 + Q-switch 5 ครั้ง — ตัวแนะนำ! ทำแยก ~12,400 ประหยัด 44%"},{l:"จัดเต็ม · 8 + 8 + Neowhite 1",p:"11,900",d:"Lumimax 8 + Q-switch 8 ครั้ง + แถม Neowhite (กลูต้า UK) 1 ครั้ง — ขาวจัดเต็ม"}],worth:"5+5 คุ้มสุด — ทำแยก ~12,400 (ประหยัด 44%)",pros:["ขาวจากในเลือด + ดึงผิวหมองจากนอก","เห็นผลเร็วกว่าทำอย่างเดียว"],say:"\"ขาวครบสูตรค่ะ กลูต้าจากใน + เลเซอร์จากนอก ตัวคุ้มสุด 5+5 ครั้ง 6,900 ทำแยกตั้ง 12,000 นะคะ\""},
+ {c:"🤍 ผิวขาวใส / IV / เลเซอร์",n:"IV Lumimax 🇰🇷 (ขาวกระจ่าง)",p:"เริ่ม 1,490",help:"กลูต้าเกาหลี — ตัวเริ่มเข้าถึงง่าย",opts:[{l:"เดี่ยว 1 ครั้ง",p:"1,490",d:"กลูต้า IV เกาหลี 1 ครั้ง"},{l:"⭐ คอร์ส 10 ครั้ง (ตก 999/ครั้ง)",p:"9,999",s:1,d:"10 ครั้ง ตกครั้งละ 999 — ขาวต่อเนื่องคุ้มสุด"}],say:"\"กลูต้าเกาหลีค่ะ ขาวกระจ่าง คอร์ส 10 ครั้งตกครั้งละ 999 เองนะคะ\""},
+ {c:"🤍 ผิวขาวใส / IV / เลเซอร์",n:"IV Neowhite 🇬🇧 (ขาว+สุขภาพ)",p:"เริ่ม 1,999",help:"กลูต้า+วิตามิน อังกฤษ โดสสูง 1,500mg",opts:[{l:"เดี่ยว 1 ครั้ง",p:"1,999",d:"กลูต้า+วิตามิน UK 1 ครั้ง"},{l:"คอร์ส 5 ครั้ง",p:"8,500",d:"5 ครั้ง ตกครั้งละ 1,700 · จำกัด 15 ท่าน"}],pros:["กลูต้าอังกฤษ พรีเมียม","มีวิตามินฟื้นร่างกาย","โดสสูง 1,500mg"],say:"\"ตัวนี้พรีเมียมกว่าค่ะ กลูต้าอังกฤษ + วิตามิน ขาวด้วยสุขภาพดีด้วย\""},
+ {c:"🧬 NAD+ ชะลอวัยระดับเซลล์ (พรีเมียม)",n:"⭐ NAD+ IV Therapy 🧬",p:"เริ่ม 5,980",b:"star",help:"เติมพลังเซลล์ ฟื้นเหนื่อยล้า/สมองล้า/นอนไม่ดี ชะลอวัยจากใน — คนละกลุ่มกับกลูต้าผิวขาว · โดส 250mg · ดริป ~2 ชม. · salepage: depryclinic.com/p/nad-plus",opts:[{l:"เดี่ยว ลองครั้งแรก",p:"7,900",d:"NAD+ 250mg 1 ครั้ง · คัดกรองโดยแพทย์ · ดริป ~2 ชม."},{l:"⭐ คอร์ส 5 ครั้ง (Loading)",p:"29,900",s:1,d:"ตกครั้งละ 5,980 · ประหยัด 9,600 vs เดี่ยว · ตัวแนะนำ (Magic of Middle)"},{l:"Program 10 ครั้ง (ทั้งปี)",p:"54,900",d:"ตกครั้งละ 5,490 · loading + maintenance ทั้งปี"}],pros:["ฟื้นพลังงาน/สมอง ลดเหนื่อยล้าเรื้อรัง","ชะลอวัยระดับเซลล์ / ซ่อม DNA","คนละเป้าหมายกับกลูต้า (อย่าขายปนกัน)","อัป 500mg +3,900 เมื่อร่างกายพร้อม"],say:"\"NAD+ เติมพลังถึงระดับเซลล์เลยค่ะ เหมาะคนเหนื่อยล้าเรื้อรัง สมองล้า อยากชะลอวัยจากข้างใน เริ่มที่ 250mg ก่อน คอร์ส 5 ครั้งตกครั้งละ 5,980 ถูกกว่ากรุงเทพโดสเท่ากันนะคะ\""},
+ {c:"🤍 ผิวขาวใส / IV / เลเซอร์",n:"IPL หน้าใส",p:"เริ่ม 499",help:"หน้าใส ลดรอยแดง กระชับรูขุมขน",opts:[{l:"ทดลองครั้งแรก",p:"499",d:"IPL หน้าใส 1 ครั้ง ราคาพิเศษ"},{l:"⭐ 3 ครั้ง",p:"2,490",s:1,d:"คอร์ส 3 ครั้ง — ลดรอยแดง กระชับรูขุมขนต่อเนื่อง"}],say:"\"IPL หน้าใส ลดรอยแดง กระชับรูขุมขนค่ะ ลองครั้งแรก 499 / แพ็ก 3 ครั้ง 2,490 นะคะ\""},
+ {c:"🤍 ผิวขาวใส / IV / เลเซอร์",n:"Q-Switch หน้าใส",p:"เริ่ม 690",help:"หน้าใส ลดรอยดำ กระจ่างขึ้น",opts:[{l:"ทดลอง",p:"690",d:"ลองเลเซอร์หน้าใส 1 ครั้ง"},{l:"เดี่ยว",p:"1,290",d:"เลเซอร์หน้าใส ลดรอยดำ 1 ครั้ง"},{l:"⭐ คอร์ส 5 ครั้ง",p:"4,990",s:1,d:"5 ครั้ง — หน้ากระจ่างชัด คุ้มสุด"}],say:"\"เลเซอร์หน้าใส ลดรอยดำ กระจ่างขึ้นค่ะ คอร์ส 5 ครั้งคุ้มสุด 4,990\""},
+ {c:"🤍 ผิวขาวใส / IV / เลเซอร์",n:"⭐ Q-Switch ลบรอยสัก",p:"1,990 /ครั้ง",b:"star",help:"ลบรอยสัก (หมอทำ)",say:"\"ลบรอยสักหมอทำเองค่ะ ครั้งละ 1,990\""},
+ {c:"🤍 ผิวขาวใส / IV / เลเซอร์",n:"Pico Laser",p:"เริ่ม 3,490",help:"หน้าใส จัดการฝ้า/รอยดำลึก",opts:[{l:"เดี่ยว",p:"3,490",d:"Pico 1 ครั้ง + มาส์กหน้าใส + ยา Retouch"},{l:"⭐ คอร์ส 5 ครั้ง",p:"8,000",s:1,d:"5 ครั้ง — จัดการฝ้า/รอยดำลึก + มาส์ก + ยาทาน คุ้มสุด"}],inc:"+ มาส์กหน้าใส + ยา Retouch (ทาน)",say:"\"Pico จัดการฝ้า/รอยดำลึกค่ะ คอร์ส 5 ครั้ง 8,000 แถมมาส์ก + ยาทานด้วยนะคะ\""},
+ {c:"🤍 ผิวขาวใส / IV / เลเซอร์",n:"HIFU-Fusion (ยกกระชับ)",p:"เริ่ม 2,990",help:"ยกกระชับด้วยเครื่อง (สเปน)",opts:[{l:"300 shot (ทั่วหน้า)",p:"2,990",d:"ยกกระชับทั่วหน้า ~300 ช็อต — เริ่มต้น"},{l:"⭐ 600 shot (เน้นผล)",p:"4,900",s:1,d:"~600 ช็อต — ยกชัดกว่า เน้นผล"}],say:"\"ลองยกด้วยเครื่องก่อนได้ค่ะ แต่ถ้าอยากเห็นผลเร็ว หมอแนะนำร้อยไหมนะคะ\""},
+ {c:"💠 หลุมสิว",n:"⭐ โปรแกรม Acne Scar Reborn",p:"เริ่ม 9,900",b:"star",help:"รักษาหลุมสิวครบสูตร จัดตามชนิดหลุม",opts:[{l:"Good · CO2 5 + TCA",p:"9,900",d:"CO2 รีเซิร์ฟผิว 5 ครั้ง + TCA จี้หลุมจิก — หลุมตื้น/ผิวไม่เรียบ"},{l:"⭐ Better · Subcision 3 + CO2 5 + Vitaran",p:"19,900",s:1,d:"Subcision ตัดพังผืด 3 + CO2 5 + Vitaran-i เติมหลุม — หลุมคลื่น+กว้าง (ครบสูตร) · เพิ่ม Painless 490 ได้"},{l:"Best · จัดเต็ม + TCA",p:"34,900",d:"Subcision deep + CO2 6 + Vitaran-i 2cc + TCA — หลุมลึกจัดเต็ม"}],inc:"เพิ่ม Painless (ไม่เจ็บ) +490 ได้ทุกแบบ",worth:"หมอจัดคอร์สครบให้ ทำแยกรวมหลายหมื่น จัดให้จบในราคาเดียว",pros:["Subcision ตัดพังผืดหลุมคลื่น","CO2 รีเซิร์ฟผิวหลุมกว้าง","Vitaran เติมหลุมให้เต็ม"],say:"\"หลุมสิวต้องทำหลายเทคนิครวมกันค่ะ หมอจัดคอร์สครบให้ เห็นผลชัดครั้งที่ 3 ทำครบ 5 ครั้งนะคะ\" (อย่าพูด 'ลดครึ่ง')"},
+ {c:"💠 หลุมสิว",n:"CO2 Laser หลุมสิว เดี่ยว",p:"3,490 /ครั้ง",b:"new",help:"เลเซอร์รีเซิร์ฟผิว หลุมกว้าง (หมอทำเอง)",pros:["รีเซิร์ฟผิวหลุมกว้าง","กระตุ้นคอลลาเจนใหม่","หมอทำเอง คุมระดับได้"],say:"\"CO2 รีเซิร์ฟผิวหลุมกว้างค่ะ หมอทำเอง ทำเป็นคอร์สผิวจะเรียบขึ้นชัด เห็นผลครั้งที่ 3\""},
+ {c:"💠 หลุมสิว",n:"🆕 CO2 จี้ไฝ/กระเนื้อ/ติ่งเนื้อ",p:"เริ่ม 990",b:"new",help:"จี้ไฝ/กระเนื้อ/ติ่งเนื้อ/ขี้แมลงวัน จุดเล็ก 1-2mm (หมอทำเอง) — ต้องส่งรูป/ให้หมอดูก่อนทำทุกเคส",opts:[{l:"1 จุด",p:"990",d:"จุดเดียว (ไม่รวม Pico Retouch)"},{l:"Good · 5 จุด",p:"1,995",d:"5 จุดเล็ก + ฟรี Pico Retouch 1 ครั้ง + ติดตามผล 1 เดือน (ราคาเต็ม 3,990)"},{l:"⭐ Better · 10 จุด",p:"3,495",s:1,d:"10 จุดเล็ก + ฟรี Pico Retouch 1 ครั้ง + ติดตามผล 1 เดือน (ราคาเต็ม 6,990) — คุ้มสุด"},{l:"Best · 20 จุด",p:"5,450",d:"20 จุดเล็ก + ฟรี Pico Retouch 2 ครั้ง + ติดตามผล 1 เดือน (ราคาเต็ม 10,900)"}],inc:"ฟรี Pico Laser Retouch (ลบรอยดำหลังแผลตกสะเก็ด) + ติดตามผล 1 เดือน — ไม่มีคลินิกไหนแถมให้ · จุดกลาง (3-5mm) +200/จุด · จุดใหญ่/นูนลึก (>5mm) แยกประเมินหน้างาน เริ่ม 950/จุด",worth:"หมอตรวจคัดกรองก่อนทำทุกเคส (กันไฝผิดปกติ) + หมอทำเองทุกจุด + แถม Pico Retouch ให้รอยจางไว + ติดตาม 1 เดือนให้หายชัวร์ๆ",pros:["หมอดูรูป/ตรวจก่อนทำทุกเคส เพื่อความปลอดภัย","หมอทำเองทุกจุด ไม่ใช่พนักงาน","แถม Pico Retouch ลบรอยดำหลังทำ","ติดตามผล 1 เดือนฟรี"],say:"\"จี้ไฝ/กระเนื้อ/ติ่งเนื้อ ให้หมอทำเองค่ะ ต้องส่งรูปให้หมอดูก่อนทุกเคสเพื่อความปลอดภัยนะคะ แพ็ก 10 จุด 3,495 แถม Pico Retouch ลบรอยดำ + ติดตามผล 1 เดือนฟรีด้วยค่ะ\""},
+ {c:"💠 หลุมสิว",n:"Subcision เดี่ยว",p:"1,990 /ครั้ง",b:"new",help:"ตัดพังผืดหลุมคลื่น (หมอทำเอง)",pros:["ตัดพังผืดที่ดึงหลุมลง","ยกหลุมคลื่นให้ตื้นขึ้น","ทำคู่ CO2 เห็นผลดีกว่า"],say:"\"Subcision ตัดพังผืดใต้หลุมคลื่นค่ะ หมอทำเอง หลุมจะตื้นขึ้น ทำคู่กับ CO2 ได้ผลดีสุด\""},
+ {c:"💠 หลุมสิว",n:"Peeling TCA cross",p:"เริ่ม 1,990",help:"จี้หลุมจิกลึก (หมอทำเอง)",opts:[{l:"ต่อครั้ง",p:"1,990",d:"TCA cross จี้หลุมจิก 1 ครั้ง (หมอทำเอง)"},{l:"คอร์ส 5 ครั้ง",p:"7,990",d:"5 ครั้ง — หลุมจิกลึกชัดขึ้น คุ้มสุด"}]},
+ {c:"💠 หลุมสิว",n:"Peeling Jessner (หน้าใส/ฝ้า)",p:"เริ่ม 990",help:"หน้าใส/ฝ้า สำหรับคนกลัวเข็ม/เลเซอร์",opts:[{l:"ต่อครั้ง",p:"990",d:"ผลัดผิวหน้าใส 1 ครั้ง — ไม่ต้องฉีด/เลเซอร์"},{l:"คอร์ส 5 ครั้ง",p:"3,990",d:"5 ครั้ง — ฝ้า/หน้าหมองกระจ่างขึ้น คุ้มสุด"}]},
+ {c:"🏋️ หุ่น / ลดน้ำหนัก",n:"⭐ Body Sculpt Buffet",p:"เริ่ม 17,900",b:"star",help:"สลายไขมัน+กระชับ ไม่อั้น ~10 ครั้ง/เดือน (Coolswiss+G5+HIFEM+IV)",opts:[{l:"1 เดือน",p:"17,900",d:"ทำไม่อั้น Coolswiss+G5+HIFEM+IV ~10 ครั้ง/เดือน"},{l:"2 เดือน",p:"29,900",d:"ไม่อั้น 2 เดือน"},{l:"⭐ 3 เดือน + เดือน 4 ฟรี",p:"38,900",s:1,d:"ไม่อั้น 3 เดือน + เดือน 4 ฟรี — คุ้มสุด เฉลี่ย ~9,700/เดือน"}],worth:"3 เดือนคุ้มสุด เฉลี่ย ~9,700/เดือน (ทำแยก ~30,000/เดือน)",say:"\"แพ็กเหมาทำไม่อั้นเลยค่ะ ทุกเครื่อง 3 เดือนแถมเดือน 4 ฟรี เฉลี่ยเหลือเดือนละไม่ถึงหมื่น คุ้มสุดค่ะ\""},
+ {c:"🏋️ หุ่น / ลดน้ำหนัก",n:"Coolswiss (สลายไขมันเย็น)",p:"เริ่ม 2,900",help:"สลายไขมันเฉพาะจุดด้วยความเย็น — พุง/เอว/ต้นแขน/เหนียง",opts:[{l:"1 จุด",p:"2,900",d:"สลายไขมัน 1 ตำแหน่ง (พุง/เหนียง/ต้นแขน)"},{l:"2 จุด",p:"4,900",d:"สลายไขมัน 2 ตำแหน่ง"},{l:"⭐ คอร์ส 6 ครั้ง",p:"24,900",s:1,d:"6 ครั้ง 2 ตำแหน่ง — จุดดื้อไขมัน คุ้มสุด"}],pros:["ไขมันสลายแบบไม่ต้องผ่า","เห็นผลใน 4–8 สัปดาห์","ทำเสร็จใช้ชีวิตปกติ"],say:"\"สลายไขมันเฉพาะจุดด้วยความเย็นค่ะ ไม่ต้องผ่า จุดที่ลดยากอย่างพุง/เหนียง ทำคอร์สเห็นผลชัดเลย\""},
+ {c:"🏋️ หุ่น / ลดน้ำหนัก",n:"G5 SuperSlim",p:"เริ่ม 1,290",help:"นวด/RF สลายไขมัน + กระชับทั้งตัว",opts:[{l:"ต่อครั้ง",p:"1,290",d:"นวด/RF สลายไขมัน+กระชับทั้งตัว 1 ครั้ง"},{l:"⭐ คอร์ส 10 ครั้ง",p:"9,900",s:1,d:"10 ครั้ง — เรียวทั้งตัว คุ้มสุด"}],pros:["กระตุ้นไขมันแตกตัวทั้งตัว","ลดเซลลูไลท์ ผิวเรียบ","ทำต่อเนื่องเป็นคอร์ส"],say:"\"G5 นวดสลายไขมัน + กระชับทั้งตัวค่ะ เหมาะคนอยากเรียวทั้งตัว คอร์ส 10 ครั้งเห็นผลชัด\""},
+ {c:"🏋️ หุ่น / ลดน้ำหนัก",n:"Slim-up (HIFEM)",p:"เริ่ม 1,990",help:"สร้างกล้ามเนื้อ + กระชับ — หน้าท้อง/สะโพก/ต้นแขน",opts:[{l:"ต่อครั้ง",p:"1,990",d:"HIFEM สร้างกล้าม/กระชับ 1 ครั้ง"},{l:"⭐ คอร์ส 4 ครั้ง",p:"6,900",s:1,d:"4 ครั้ง — กระชับมีชั้นกล้าม คุ้มสุด"}],pros:["สร้างกล้าม + ลดไขมันพร้อมกัน","เหมือนซิทอัพหลายพันครั้งใน 30 นาที"],say:"\"Slim-up สร้างกล้ามกระชับด้วยแม่เหล็กไฟฟ้าค่ะ เหมือนออกกำลังเป็นพันครั้ง เหมาะอยากกระชับมีชั้นกล้าม\""},
+ {c:"🏋️ หุ่น / ลดน้ำหนัก",n:"IV L-carnitine",p:"เริ่ม 1,290",help:"IV เร่งเผาผลาญไขมัน (เสริมโปรแกรมลดหุ่น)",opts:[{l:"ต่อครั้ง",p:"1,290",d:"IV เร่งเผาผลาญไขมัน 1 ครั้ง"},{l:"คอร์ส 10 ครั้ง",p:"9,900",d:"10 ครั้ง — เสริมโปรแกรมลดหุ่นให้เห็นผลเร็ว"}],pros:["เร่งเผาผลาญไขมัน","เสริมกับ Coolswiss/Buffet/SexySlim"],say:"\"IV เร่งเผาผลาญไขมันค่ะ ทำคู่กับโปรแกรมลดหุ่นเห็นผลเร็วขึ้น\""},
+ {c:"🧪 เมโส / Booster",n:"⭐ Vitaran-i (PN แซลมอน)",p:"เริ่ม 4,500",b:"star",help:"Booster ผิวฉ่ำเนียน ฟื้นผิว (กระแส PN แรง)",opts:[{l:"1cc",p:"4,500",d:"PN 1cc — เติมจุด/ลองก่อน"},{l:"2cc (เต็มหน้า)",p:"7,900",d:"PN 2cc — บำรุงเต็มหน้า ผิวฉ่ำเด้ง"}],pros:["PN ปลาแซลมอน ฟื้นผิวลึก","ผิวเด้งฉ่ำ ทำเสร็จหน้าดี","พรีเมียมกว่าเมโสทั่วไป"],say:"\"ตัวนี้กำลังฮิตค่ะ PN ผิวฉ่ำเด้ง ฟื้นผิวลึก ทำเสร็จหน้าดีขึ้นทันทีเลย\""},
+ {c:"🧪 เมโส / Booster",n:"Bromiline สลายไขมัน",p:"เริ่ม 1,990",help:"สลายไขมันเฉพาะจุด (เหนียง/กราม)",opts:[{l:"1 ขวด/จุด",p:"1,990",d:"สลายไขมัน 1 จุด (เหนียง/กราม)"},{l:"3 ขวด (คละจุด)",p:"4,500",d:"3 ขวด คละจุดได้ — คุ้มกว่า"}],say:"\"ตัวนี้สลายไขมันเฉพาะจุดค่ะ เหนียง/กรอบหน้าเรียวขึ้น\""},
+ {c:"🧪 เมโส / Booster",n:"เมโสหน้าใส",p:"เริ่ม 1,999",help:"คอร์สเมโสหน้าใส/ฝ้า/สิว (เลือกสูตร)",opts:[{l:"เดี่ยว 1 ขวด",p:"1,999",d:"เมโสหน้าใส 1 ขวด (เลือกสูตรตามปัญหา)"},{l:"3 ขวด (คุ้มกว่า)",p:"4,500",d:"3 ขวด — คอร์สหน้าใส/ฝ้า/สิว คุ้มกว่า"}],inc:"เลือกสูตร: Alpha-arbutin / Bromi Ultra / VitraShine / Aczero"},
+];
+
+const MESO_PRICE="เมโสเดี่ยว 1,999/ขวด · 3 ขวด 4,500 — และเป็น \"ของแถมเลือก 1\" ในโปรโบ/ฟิลเลอร์";
+const LANES=[
+ {h:"① ลูกค้าบอก: มีริ้วรอย",steps:[{g:"เริ่มเสนอ",n:"โบ Bundle 100u (เลือกยี่ห้อ/เมโสในแท็บราคา)",p:"5,999",note:"ได้โบ+IPL+เมโส"},{g:"งบน้อย",n:"โบ 50u (จุดเดียว)",p:"2,999",note:"มาแค่ริ้วรอยจุดเดียวก็จบ"},{g:"อยากครบ",n:"โบ + Volifil 2+1cc",p:"15,800",note:"ริ้วรอย + เติมร่อง"},{g:"งบถึง",n:"Allergan",p:"16,900",note:""},{g:"ปิดท้าย",n:"ชวนจอง Botox Prepay",p:"8,999",note:"ล็อกราคาทั้งปี"}],script:"\"ริ้วรอยแบบพี่ หมอแนะนำแพ็กนี้ค่ะ ได้โบ+เลเซอร์+เมโส คุ้มมาก\" → ปิดด้วยชวนจองครั้งหน้า"},
+ {h:"② ลูกค้าบอก: อยากปรับรูปหน้า / กรามใหญ่",steps:[{g:"เริ่มเสนอ",n:"โบลดกราม 100u",p:"4,999",note:"เลือกยี่ห้อในแท็บราคา"},{g:"จุดเดียว",n:"Volifil 1cc เติมโครง",p:"7,900",note:""},{g:"ทั้งหน้า",n:"Volifil 2+1cc",p:"15,800",note:""},{g:"พรีเมียม",n:"Restylane Signature / Collaju",p:"22,900 / 19,999",note:""},{g:"ลึกกว่านั้น",n:"ปรึกษาศัลยกรรม (จมูก/คาง)",p:"—",note:"พาไปคุยกับหมอ"}],script:"\"ใต้ตาพี่ใช้ Restylane นะคะ หมอชำนาญมาก ไม่เป็นก้อน รับประกันเนียนด้วยค่ะ\""},
+ {h:"③ ลูกค้าบอก: หน้าหย่อน / อยากยก",steps:[{g:"ลองก่อน",n:"HIFU-Fusion 300sh",p:"2,990",note:"หมอประเมินก่อน"},{g:"รีบสวย",n:"ร้อยไหม 8 เส้น (+ไม่เจ็บ 490)",p:"8,999",note:"เข้าที่เร็ว 7–10 วัน ยกกว่าเครื่อง"},{g:"หย่อนจริง/40+",n:"Sculptra 2 ขวด",p:"30,000",note:"คอลลาเจน อยู่ยาว 2 ปี"}],script:"กลัวเจ็บ → \"มีแบบไม่เจ็บเพิ่ม 490 ค่ะ\" · รีบใช้หน้า → ร้อยไหม · อายุ 40+ → Sculptra"},
+ {h:"④ ลูกค้าบอก: หน้าหมอง / ไม่ใส / มีฝ้า",steps:[{g:"เริ่มลอง",n:"ขาว in&out (3+3)",p:"3,990",note:""},{g:"คุ้มสุด",n:"ขาว in&out (5+5)",p:"6,900",note:"ขายตัวนี้"},{g:"บำรุงลึก",n:"Vitaran-i booster / Neowhite",p:"7,900 / 8,500",note:""}],script:"\"ขาวครบสูตรค่ะ กลูต้าจากใน + เลเซอร์จากนอก ตัวคุ้มสุด 6,900 ทำแยกตั้ง 12,000 นะคะ\""},
+ {h:"⑤ ลูกค้าบอก: มีหลุมสิว / ผิวไม่เรียบ",steps:[{g:"ลองก่อน",n:"Peeling TCA / CO2 เดี่ยว",p:"1,990 / 3,490",note:""},{g:"โปรแกรม",n:"Acne Scar Reborn (Good/⭐Better/Best)",p:"9,900 / 19,900 / 34,900",note:"จัดตามชนิดหลุม"}],script:"\"หลุมสิวต้องทำหลายเทคนิครวมกันค่ะ หมอจัดคอร์สครบให้ เห็นผลชัดครั้งที่ 3\" (อย่าพูด 'ลดครึ่ง')"},
+ {h:"⑥ ลูกค้าบอก: อยากลดหุ่น / น้ำหนัก",steps:[{g:"ลองก่อน",n:"Coolswiss สลายไขมันจุด",p:"2,900",note:""},{g:"เหมาทั้งตัว",n:"Body Sculpt Buffet",p:"17,900",note:"ไม่อั้น"},{g:"ลดน้ำหนักจริง",n:"SexySlim GLP-1 (เลือกโดสในแท็บราคา · เริ่ม 2.5mg)",p:"7,900+",note:"หมอดูแล"},{g:"คุ้มสุด",n:"Buffet 3 เดือน +เดือน 4 ฟรี",p:"38,900",note:""}],script:"\"แพ็กเหมาทำไม่อั้นเลยค่ะ 3 เดือนแถมเดือน 4 ฟรี เฉลี่ยเหลือเดือนละไม่ถึงหมื่น\""},
+ {h:"⑦ ลูกค้าบอก: มีไฝ/กระเนื้อ/ติ่งเนื้อกวนใจ",steps:[{g:"ต้องทำก่อนเสมอ",n:"ส่งรูปให้หมอดูประเมินก่อน",p:"ฟรี",note:"คัดกรองไฝผิดปกติก่อนทำทุกเคส"},{g:"จุดเดียว",n:"CO2 จี้ไฝ เดี่ยว",p:"990",note:""},{g:"⭐ คุ้มสุด",n:"Better · 10 จุด + Pico Retouch",p:"3,495",note:"ราคาเต็ม 6,990"},{g:"เคลียร์ครบ",n:"Best · 20 จุด + Pico Retouch 2",p:"5,450",note:"ราคาเต็ม 10,900"}],script:"\"จี้ไฝ/กระเนื้อ/ติ่งเนื้อ ให้หมอทำเองค่ะ ต้องส่งรูปให้หมอดูก่อนทุกเคสนะคะ แพ็ก 10 จุด 3,495 แถม Pico Retouch + ติดตามผล 1 เดือนฟรีด้วยค่ะ\""},
+];
+
+/* ===== RENDER ===== */
+function badge(b){if(!b)return"";const m={star:["⭐ ขายดี","b-star"],new:["✦ ใหม่","b-new"],warn:["⚠ ต้องแพทย์","b-warn"]};return `<span class="badge ${m[b][1]}">${m[b][0]}</span>`;}
+function esc(s){return (s||"").toLowerCase();}
+function cardHTML(it){
+  const col=cc(it.c),body=[];
+  const baseNm=it.n.replace(/^⭐ /,'');
+  if(it.opts)body.push(`<div class="blk"><div class="lbl">เลือกแบบ / ราคา (กดแต่ละแถบดูรายละเอียด · ➕ ใส่ใบเสนอราคา)</div>${it.opts.map(o=>`<div class="obar ${o.s?'star':''}" onclick="this.classList.toggle('open')"><span class="ol">${o.l}${o.d?'<span class="dv">▾ ดูว่าได้อะไร</span>':''}</span><span class="op">${o.p}</span>${qbtn(baseNm+' · '+o.l.replace(/^⭐ /,''),num(o.p))}${o.d?`<div class="odet">🎁 ${o.d}</div>`:''}</div>`).join("")}</div>`);
+  if(it.inc)body.push(`<div class="blk"><div class="lbl">ได้อะไร / แถม</div><div class="inc">${it.inc}</div></div>`);
+  if(it.gift)body.push(`<div class="blk"><div class="lbl">🎁 ของแถม + มูลค่า</div><div class="worth" style="background:linear-gradient(135deg,#fdf0f4,#fff8f4);border-color:#f0d2da;color:#9a4f63">${it.gift}</div></div>`);
+  if(it.help)body.push(`<div class="blk"><div class="lbl">ช่วยอะไร</div><div class="inc">${it.help}</div></div>`);
+  if(it.pros&&it.pros.length)body.push(`<div class="blk"><div class="lbl">ข้อดี</div><ul class="pros">${it.pros.map(p=>`<li>${p}</li>`).join("")}</ul></div>`);
+  if(it.worth)body.push(`<div class="blk"><div class="worth">คุ้มยังไง — ${it.worth}</div></div>`);
+  if(it.up)body.push(`<div class="blk"><div class="worth" style="background:linear-gradient(135deg,#f6ecf8,#fdf4fb);border-color:#e3c9ea;color:#7a3f86">🔼 ชวนอัป — ${it.up}</div></div>`);
+  if(it.say)body.push(`<div class="say">🗣 <b>พูดว่า</b> ${it.say}</div>`);
+  return `<div class="card" style="--accent:${col};border-top-color:${col}" data-t="${esc(it.n+' '+it.c+' '+(it.help||'')+' '+(it.inc||''))}">
+    <div class="chead" onclick="this.parentNode.classList.toggle('open')"><div><div class="nm">${it.n}${badge(it.b)}</div>${it.help?`<div class="help">${it.help}</div>`:""}</div>
+    <div class="prcol"><div class="pr">${it.p}</div><div class="caret">กดดู ▾</div>${(!it.opts&&/^[+]?\d/.test(it.p.trim()))?qbtn(baseNm,num(it.p),'➕ ใส่'):''}</div></div>
+    <div class="cbody">${body.join("")||'<div class="blk inc">—</div>'}</div></div>`;
+}
+function mesoHTML(){return `<div class="meso-wrap" data-t="เมโส meso แถม เลือก หน้าใส ฝ้า ไขมัน สิว ฉ่ำ"><div class="meso-title">🧪 เมโสเลือกแถม — กดเลือกให้ตรงปัญหาลูกค้า</div><div class="meso-hint">${MESO_PRICE}</div><div class="meso-grid">${MESO.map(m=>`<div class="meso" onclick="this.classList.toggle('on')"><div class="mi">${m.i}</div><div class="mn">${m.n}</div><div class="mf">${m.f}</div><div class="msay">🗣 ${m.say}</div></div>`).join("")}</div></div>`;}
+function secH(c,label){return `<div class="sec"><span class="dot" style="background:${cc(c)}"></span><span class="stxt">${label||c}</span><span class="rule"></span></div>`;}
+function renderCat(){
+  const cats=[...new Set(ITEMS.map(i=>i.c))];
+  let html=secH("💉 โบท็อกซ์ (Botox)","💉 โบท็อกซ์ — เลือกได้")+`<div class="cfg" data-t="โบ botox โบท็อกซ์ hutox renevox nabota allergan จองเก็บ prepay กราม ริ้วรอย เมโส"><div id="btxBox"></div></div>`;
+  html+=secH("💧 ฟิลเลอร์ (Filler)","💧 ฟิลเลอร์ — เลือกได้")+`<div class="cfg" data-t="ฟิลเลอร์ filler misfil volifil restylane belotero collaju โบแถม wow allergan xeomin ปรับรูปหน้า ใต้ตา"><div id="filBox"></div></div>`;
+  html+=secH("🧪 เมโส / Booster","🧪 เมโสเลือกแถม")+mesoHTML();
+  cats.forEach(c=>{
+    if(c==="💧 ฟิลเลอร์ (Filler)")return;
+    html+=secH(c);
+    let items=ITEMS.filter(i=>i.c===c);
+    html+=`<div class="grid">`+items.map(cardHTML).join("")+`</div>`;
+    if(c==="🏋️ หุ่น / ลดน้ำหนัก")html+=`<div class="cfg" data-t="sexyslim glp ลดน้ำหนัก ยาลด น้ำหนัก"><div id="slimBox"></div></div>`;
+  });
+  document.getElementById("viewCat").innerHTML=html;
+  renderBtx();renderFil();renderSlim();
+}
+function renderFlow(){
+  const note=`<div class="note-top">ฟังว่าลูกค้ากังวลเรื่องอะไร แล้วเปิดหัวข้อนั้น — โบ/ฟิลเลอร์/SexySlim กดเลือกต่อจนได้ราคาเป๊ะที่แท็บ “ดูราคาทั้งหมด” · ปิดทุกเคสด้วย “บอกของแถม + ชวนจองครั้งหน้า”</div>`;
+  document.getElementById("viewFlow").innerHTML=note+LANES.map(L=>`<div class="lane" data-t="${esc(L.h+' '+L.steps.map(s=>s.n).join(' '))}"><div class="lane-h">${L.h}</div><div class="lane-b">${L.steps.map(s=>`<div class="step"><div class="stg">${s.g}</div><div class="stbody"><div class="stnm">${s.n}<span class="stpr">${s.p}</span></div>${s.note?`<div class="stnote">${s.note}</div>`:""}</div></div>`).join("")}<div class="script">🗣 ${L.script}</div></div></div>`).join("");
+}
+/* ===== PRIDE MONTH (มิ.ย.) — แท็บโปรโมชั่น · ราคาโปร + ชวนอัป + พูดว่า · ไม่มีต้นทุน ===== */
+const PRIDE=[
+ {c:"🤍 ผิวขาวใส / IV / เลเซอร์",n:"🌈 Rainbow Glow Drip (ดริปสีรุ้ง)",gift:"ตัวนี้คือดริปสีรุ้งอยู่แล้ว 🌈 · แถม Pride เพิ่มเลือก 1: 🔆 IPL หน้าใส (~990 ลดรอยแดง/กระชับรูขุมขน ไม่ใช้เข็ม) หรือ 🎁 ของกลับบ้าน (~700)",worth:"6 สีครบ 5,490 ตก 915/ครั้ง ถูกกว่าซื้อทีละสี + ครบทุกมู้ดถ่ายรูปครบเซ็ต",p:"เริ่ม 2,490",b:"star",help:"ดริปวิตามินบำรุงผิวเปล่งประกาย เลือกได้ 6 เฉดสีตามมู้ด",opts:[{l:"3 สี (3 ครั้ง)",p:"2,490",d:"เลือก 3 เฉดสี — ลองก่อน ถ่ายรูปสวย"},{l:"⭐ ครบ 6 สีรุ้ง (6 ครั้ง)",p:"5,490",s:1,d:"เก็บครบ 6 สี Full Rainbow — สะสมถ่ายรูปครบเซ็ต"}],up:"\"เก็บครบ 6 สีรุ้งไปเลยมั้ยคะ ถ่ายรูปสวยครบเซ็ต คุ้มกว่าด้วย 5,490\"",say:"\"ดริปบำรุงผิวเปล่งประกายค่ะ เลือกสีตามมู้ดได้เลย ลอง 3 สีก่อน หรือเก็บครบ 6 สีรุ้งก็ได้นะคะ\""},
+ {c:"🤍 ผิวขาวใส / IV / เลเซอร์",n:"✨ Inside-Out Glow (ผิวกระจ่างใส)",gift:"จัดเต็ม 8+8 แถม Neowhite (กลูต้าอังกฤษ) 1 ครั้ง มูลค่า 1,999 · + ของขวัญ Pride เลือก 1 (🌈 ดริปสีรุ้ง ~700 / 🔆 IPL ~990 / 🎁 ของกลับบ้าน ~700)",worth:"5+5 = 6,900 ทำแยก ~12,400 (ประหยัด 44%) เห็นผลไวกว่าทำอย่างเดียว",p:"เริ่ม 3,990",help:"ผิวกระจ่างใสทั้งใน-นอก: บำรุงจาก IV + เลเซอร์หน้าใส",opts:[{l:"เริ่มลอง 3+3 ครั้ง",p:"3,990",d:"บำรุงผิว IV 3 + เลเซอร์หน้าใส 3 ครั้ง"},{l:"⭐ คุ้มสุด 5+5 ครั้ง",p:"6,900",s:1,d:"5+5 ครั้ง — เห็นผลชัด คุ้มสุด"}],up:"\"อยากเห็นผลชัด แนะนำ 5+5 ครั้งค่ะ 6,900 คุ้มกว่าทำแยกเยอะ\"",say:"\"ผิวกระจ่างใสครบทั้งใน-นอกค่ะ บำรุงจากในเลือด + เลเซอร์จากนอก เห็นผลไวกว่าทำอย่างเดียว\""},
+ {c:"💧 ฟิลเลอร์ (Filler)",n:"💧 Filler ปรับรูปหน้า",gift:"แถมโบ HUTOX ฟรี (เริ่ม 1cc = โบ 50u มูลค่า 2,999 · Volifil 3cc = โบ 100u มูลค่า 4,999) ลดริ้วรอยให้หน้าเรียบไปด้วย · + ของขวัญ Pride เลือก 1 (ดริปสีรุ้ง/IPL/ของกลับบ้าน ~700–990)",worth:"Volifil 3cc 15,800 เติมเต็มทั้งหน้า + โบฟรี เห็นผลทันที คนเลือกเยอะสุด · เริ่มก้อนเล็กผ่อน 0% ได้",p:"เริ่ม 4,990",b:"star",help:"เติมร่อง/ขอบหน้า/ใต้ตา ได้รูป ไม่บวม หมอทำเอง",opts:[{l:"เริ่ม Misfil 1cc + โบ 50u",p:"4,990",d:"ฟิลเลอร์ 1cc + แถมโบ HUTOX 50u — ลองก่อน"},{l:"⭐ Volifil 3cc + โบ 100u",p:"15,800",s:1,d:"Volifil 2+1cc (3cc) + แถมโบ HUTOX 100u — คนเลือกเยอะสุด · ผ่อน 0% ได้"},{l:"Restylane Signature 2cc",p:"22,900",d:"พรีเมียมสวีเดน + โบ Nabota 100u + เนียนรับประกัน · ผ่อนได้"}],up:"\"อยากเห็นผลเต็มหน้า แนะนำ Volifil 3cc แถมโบ 100u ค่ะ คนเลือกตัวนี้เยอะสุด คุ้มกว่าเยอะ (15,800) ผ่อน 0% ได้ด้วยนะคะ\"",say:"\"เริ่ม 1cc แถมโบลองก่อนได้ค่ะ ไม่บวม หมอทำเอง\""},
+ {c:"💉 ฉีดยกหน้า (คอลลาเจน)",n:"💉 ยกหน้าคอลลาเจน (Sculptra)",gift:"2 ขวด แถมดริปสีรุ้ง 3 สี มูลค่า ~2,100 (ผิวเปล่งประกายระหว่างคอร์ส) · + ของขวัญ Pride เลือก 1",worth:"คอลลาเจนตัวเองอยู่ ~2 ปี · 2 ขวดเห็นผลยกชัด คุ้มกว่าทำซ้ำ · ผ่อน 0% ได้",p:"เริ่ม 16,999",help:"คอลลาเจนยกทั้งหน้า ธรรมชาติ ไม่ต้องนวด อยู่ ~2 ปี",opts:[{l:"เริ่ม 1 ขวด",p:"16,999",d:"คอลลาเจนฟื้นทั้งหน้า · ผ่อน 0% ได้"},{l:"⭐ 2 ขวด + Rainbow Drip",p:"30,000",s:1,d:"2 ขวด + แถมดริปสีรุ้ง 3 สี — เห็นผลชัด · ผ่อนได้"}],up:"\"หมอแนะนำ 2 ขวดเห็นผลชัดกว่าค่ะ แถมดริปสีรุ้งด้วย 30,000 ผ่อนได้นะคะ\"",say:"\"ยกหน้าด้วยคอลลาเจนตัวเองค่ะ ธรรมชาติ ไม่ต้องนวด อยู่ 2 ปี\""},
+ {c:"💉 โบท็อกซ์ (Botox)",n:"💉 โบลดริ้วรอย",gift:"แพ็ก 100u แถม IPL หน้าใส 1 ครั้ง + เมโสเลือก 1 ขวด ฟรี (รวม ~2,000) · เริ่ม 50u แถมเมโส 1 ขวด (~1,999) · + ของขวัญ Pride เลือก 1",worth:"100u 2 จุด + IPL + เมโส 5,990 คุ้มกว่าฉีดทีละจุด ได้เลเซอร์+เมโสด้วย",p:"เริ่ม 2,999",b:"star",help:"ลดริ้วรอยหน้าผาก/หางตา/ระหว่างคิ้ว เป็นธรรมชาติ ไม่แข็ง",opts:[{l:"เริ่ม 50u 1 จุด + เมโส",p:"2,999",d:"HUTOX 50u 1 จุด + เมโสแถม 1 ขวด"},{l:"⭐ 100u 2 จุด + IPL + เมโส",p:"5,990",s:1,d:"HUTOX 100u 2 จุด + IPL + เมโส — คุ้มสุด"}],up:"\"ฉีด 2 จุดเลยมั้ยคะ แพ็ก 100u ได้ IPL + เมโสด้วย 5,990 คุ้มกว่า\"",say:"\"ลดริ้วรอย หน้าเรียบเด็กลง เป็นธรรมชาติ ไม่แข็งค่ะ เริ่มจุดเดียวก็ได้\""},
+ {c:"💉 โบท็อกซ์ (Botox)",n:"🔒 โบจองเก็บทั้งปี (ลูกค้าเก่า)",gift:"แถมดริปสีรุ้งทุกรอบที่มาฉีด (2 รอบ/ปี) + ล็อกราคาทั้งปี · + ของขวัญ Pride เลือก 1",worth:"ฉีด 2 ครั้ง/ปี 8,999 ล็อกราคากันขึ้นราคา ไม่ต้องจ่ายเต็มทุกครั้ง · ผ่อน 0% ได้",p:"8,999",help:"ลูกค้าฉีดประจำ — ล็อกราคาทั้งปี กันราคาขึ้น",opts:[{l:"HUTOX 100u ×2 รอบ/ปี",p:"8,999",s:1,d:"ฉีด 2 ครั้ง/ปี + ล็อกราคา + Rainbow Drip ทุกรอบ · ผ่อน 0% ได้"}],say:"\"ฉีดประจำทุก 6 เดือน จองเก็บทั้งปีดีกว่าค่ะ ล็อกราคา 8,999 ไม่ต้องกลัวราคาขึ้น แถมดริปสีรุ้งทุกรอบ\""},
+ {c:"🪡 ร้อยไหม",n:"🪡 ร้อยไหมยกกระชับ TightFace",gift:"แถมโบ HUTOX 100u ฟรี มูลค่า 4,999 (ยกหน้า + ลดริ้วรอยพร้อมกัน) · เพิ่มไม่เจ็บ 490 ได้ · + ของขวัญ Pride เลือก 1",worth:"ราคาเดียวจบ 8,999 รวมยาชา/ค่ามือ/ติดตามผล ไม่บวกเพิ่ม + โบฟรี · เห็นผล 7–10 วัน เร็วกว่าเครื่อง · ผ่อน 0% ได้",p:"8,999",b:"star",help:"ยกกระชับกรอบหน้า/เหนียง เข้าที่ไว 7–10 วัน · จำกัด 20 เคส/เดือน",opts:[{l:"8 เส้น + แถมโบ 100u",p:"8,999",s:1,d:"ไหม 8 เส้น + โบ HUTOX 100u · ราคาเดียวจบ ไม่บวกเพิ่ม · ผ่อน 0% ได้"}],up:"\"กลัวเจ็บ เพิ่มแบบไม่เจ็บ 490 ได้ค่ะ\" (ราคาเดียวจบ ไม่บวกเพิ่ม)",say:"\"ร้อยไหมเห็นผลเร็ว 7-10 วันค่ะ ยกกว่าเครื่อง เหมาะคนรีบใช้หน้า ราคาเดียวจบ 8,999 ผ่อนได้นะคะ\""},
+ {c:"🧬 NAD+ ฟื้นพลัง (พรีเมียม)",n:"🧬 Cell Recharge ฟื้นพลัง",gift:"คอร์ส 5/10 แถมดริปสีรุ้งเสริมระหว่างดริป · + ของขวัญ Pride เลือก 1",worth:"คอร์ส 5 ครั้ง 29,900 ตก 5,980/ครั้ง (ประหยัด 9,600 vs เดี่ยว) ถูกกว่ากรุงเทพโดสเท่ากัน · ผ่อน 0% ได้",p:"เริ่ม 7,900",b:"star",help:"ดริปฟื้นพลังจากภายใน (= NAD+ 250mg) เหมาะคนเหนื่อยล้า/สมองล้า · ดริป ~2 ชม.",opts:[{l:"ลองครั้งแรก",p:"7,900",d:"ดริปฟื้นพลัง 1 ครั้ง · คัดกรองโดยแพทย์ · ผ่อน 0% ได้"},{l:"⭐ คอร์ส 5 ครั้ง",p:"29,900",s:1,d:"Loading 5 ครั้ง — ตัวแนะนำ · ผ่อน 0% ได้"},{l:"Program 10 ครั้ง (ทั้งปี)",p:"54,900",d:"loading + maintenance · ผ่อน 0% 10 เดือน"}],up:"\"ลองครั้งแรกก่อนได้ค่ะ แต่ผลชัดต้องคอร์ส 5 ครั้ง 29,900 ผ่อน 0% ได้นะคะ\"",say:"\"ดริปฟื้นพลังถึงระดับเซลล์ค่ะ เหมาะคนเหนื่อยล้าเรื้อรัง สมองล้า อยากสดชื่นจากข้างใน หมอประเมินก่อนนะคะ\""},
+ {c:"🤍 ผิวขาวใส / IV / เลเซอร์",n:"✨ เลเซอร์หน้าใส (Q-Switch)",gift:"3 ครั้งแถมมาส์กหน้าใส · + ของขวัญ Pride เลือก 1 (🌈 ดริปสีรุ้ง ~700 / 🔆 IPL ~990 / 🎁 ของกลับบ้าน ~700)",worth:"คอร์ส 5 ครั้ง 4,990 หน้ากระจ่างต่อเนื่อง คุ้มกว่าทำเดี่ยว",p:"เริ่ม 2,990",help:"ผิวกระจ่างใส ลดหมองคล้ำ + มาส์กบำรุง",opts:[{l:"3 ครั้ง + มาส์ก",p:"2,990",d:"เลเซอร์หน้าใส 3 ครั้ง + มาส์ก"},{l:"⭐ คอร์ส 5 ครั้ง",p:"4,990",s:1,d:"5 ครั้ง — กระจ่างชัด คุ้มสุด"}],up:"\"คอร์ส 5 ครั้งคุ้มกว่าค่ะ 4,990 หน้ากระจ่างชัด\"",say:"\"เลเซอร์ผิวกระจ่างใส ลดหมองคล้ำ + มาส์กบำรุงค่ะ\""},
+ {c:"💠 หลุมสิว",n:"💠 หลุมสิว Acne Scar Reborn",gift:"Better แถม Vitaran-i เติมหลุม (PN) · เพิ่มไม่เจ็บ 490 ได้ · + ของขวัญ Pride เลือก 1",worth:"หมอจัดคอร์สครบให้ ทำแยกหลายหมื่น จัดจบราคาเดียว · ผ่อน 0% ได้",p:"เริ่ม 9,900",b:"star",help:"รักษาหลุมสิวครบสูตร จัดตามชนิดหลุม หมอทำเอง",opts:[{l:"Good · CO2 5 + TCA",p:"9,900",d:"CO2 5 ครั้ง + TCA จี้หลุม · ผ่อน 0% ได้"},{l:"⭐ Better · ครบสูตร",p:"19,900",s:1,d:"Subcision 3 + CO2 5 + Vitaran เติมหลุม · ผ่อนได้"}],up:"\"หลุมคลื่น/ลึก แนะนำ Better ครบสูตรค่ะ 19,900 มี Subcision + เติมหลุมด้วย ผ่อนได้นะคะ\"",say:"\"หลุมสิวทำหลายเทคนิครวมกันค่ะ หมอจัดคอร์สครบให้ เห็นผลชัดครั้งที่ 3\" (อย่าพูด 'ลดครึ่ง')"},
+ {c:"🤍 ผิวขาวใส / IV / เลเซอร์",n:"💠 Pico Laser (ฝ้า/รอยดำ)",gift:"ทุกครั้งแถมมาส์กหน้าใส + ยา Retouch (ทาน) ลดคล้ำหลังทำ · + ของขวัญ Pride เลือก 1",worth:"คอร์ส 5 ครั้ง 8,000 + มาส์ก/ยาทาน จัดการฝ้า/รอยดำลึก คุ้มกว่าเดี่ยว · ผ่อน 0% ได้",p:"เริ่ม 3,490",help:"จัดการฝ้า รอยดำ กระ รูขุมขน",opts:[{l:"เดี่ยว 1 ครั้ง",p:"3,490",d:"Pico + มาส์ก + ยา Retouch"},{l:"⭐ คอร์ส 5 ครั้ง",p:"8,000",s:1,d:"5 ครั้ง — ฝ้า/รอยดำลึก คุ้มสุด · ผ่อนได้"}],up:"\"ฝ้า/รอยดำลึกต้องทำคอร์สค่ะ 5 ครั้ง 8,000 คุ้มกว่า + แถมมาส์ก/ยาทาน\"",say:"\"Pico จัดการฝ้า รอยดำ กระ รูขุมขนค่ะ\""},
+ {c:"🤍 ผิวขาวใส / IV / เลเซอร์",n:"💫 HIFU ยกกระชับ (ไม่ฉีด)",gift:"+ ของขวัญ Pride เลือก 1 (🌈 ดริปสีรุ้ง ~700 / 🔆 IPL ~990 / 🎁 ของกลับบ้าน ~700)",worth:"600 ช็อต 4,900 ยกทั้งหน้าชัดกว่า ไม่ต้องฉีด ไม่ต้องพักฟื้น",p:"เริ่ม 2,990",help:"ยกกระชับด้วยเครื่อง ไม่ต้องฉีด ไม่ต้องพักฟื้น",opts:[{l:"300 shot (กรอบหน้า)",p:"2,990",d:"ยกกระชับกรอบหน้า ~300 ช็อต"},{l:"⭐ 600 shot (เต็มหน้า)",p:"4,900",s:1,d:"~600 ช็อต — ยกชัดกว่า"}],up:"\"อยากเห็นผลชัด 600 ช็อตเต็มหน้าค่ะ 4,900 / อยากยกไวกว่านี้หมอแนะนำร้อยไหมนะคะ\"",say:"\"ยกกระชับด้วยเครื่อง ไม่ต้องฉีด ไม่ต้องพักฟื้นค่ะ\""},
+ {c:"🏋️ หุ่น / ลดน้ำหนัก",n:"🏋️ Body Sculpt ลดสัดส่วน",gift:"บุฟเฟต์ทำได้ทุกเครื่อง (Coolswiss+G5+HIFEM+IV) ไม่อั้น · 3 เดือนแถมเดือน 4 ฟรี · + ของขวัญ Pride เลือก 1",worth:"3 เดือน + เดือน 4 ฟรี 38,900 เฉลี่ย ~9,700/เดือน (ทำแยก ~30,000/เดือน) · ผ่อน 0% ได้",p:"เริ่ม 2,900",help:"สลายไขมัน+กระชับ เริ่มจุดเดียว หรือเหมาบุฟเฟต์ไม่อั้น",opts:[{l:"Coolswiss 1 ตำแหน่ง",p:"2,900",d:"สลายไขมัน 1 จุด — ลองก่อน"},{l:"บุฟเฟต์ 1 เดือน",p:"17,900",d:"ทำไม่อั้น Coolswiss+G5+HIFEM+IV"},{l:"⭐ 3 เดือน + เดือน 4 ฟรี",p:"38,900",s:1,d:"ไม่อั้น 3 เดือน + เดือน 4 ฟรี — คุ้มสุด · ผ่อนได้"}],up:"\"จริงจังแนะนำบุฟเฟต์ทำไม่อั้นค่ะ 3 เดือนแถมเดือน 4 ฟรี 38,900 ผ่อนได้นะคะ\"",say:"\"ลดสัดส่วน กระชับ ปั้นหุ่น เริ่มจุดเดียว หรือเหมาบุฟเฟต์ทำไม่อั้นก็ได้ค่ะ\""},
+ {c:"🧪 เมโส / Booster",n:"🧪 เมโส/Peeling หน้าใส (ไม่ใช้เข็ม)",gift:"+ ของขวัญ Pride เลือก 1 (🌈 ดริปสีรุ้ง ~700 / 🔆 IPL ~990 / 🎁 ของกลับบ้าน ~700)",worth:"คอร์ส 5 ครั้ง 3,990 ฝ้า/หน้าหมองกระจ่างชัด คุ้มกว่าเดี่ยว · ไม่ใช้เข็ม",p:"เริ่ม 990",help:"ผลัดผิวหน้าใส เหมาะคนกลัวเข็ม งบเบา",opts:[{l:"Peeling 1 ครั้ง",p:"990",d:"ผลัดผิวหน้าใส — ไม่ต้องฉีด/เลเซอร์"},{l:"⭐ คอร์ส 5 ครั้ง",p:"3,990",s:1,d:"5 ครั้ง — ฝ้า/หน้าหมองกระจ่าง คุ้มสุด"}],up:"\"ทำคอร์ส 5 ครั้งกระจ่างชัดกว่าค่ะ 3,990\"",say:"\"ผลัดผิวหน้าใสแบบไม่ต้องใช้เข็มค่ะ เหมาะคนกลัวเข็ม งบเบา\""},
+];
+function renderPride(){
+  const note=`<div class="note-top" style="border-left-color:#b06fc4;background:linear-gradient(135deg,#fff,#f7eefb);color:#6b4a72">🏳️‍🌈 <b>โปรโมชั่น Pride Month</b> — ถึง <b>30 มิ.ย.</b> นี้เท่านั้น · ทุกรายการรับ <b>ของขวัญ Pride ฟรี</b> (เลือก 1): 🌈 ดริปสีรุ้ง / 🔆 IPL หน้าใส / 🎁 ของกลับบ้าน · รายการใหญ่ <b>ผ่อน 0%</b> ได้ (เกือบทุกธนาคาร · ยกเว้น AEON/ออมสิน)</div>`;
+  const head=`<div class="sec"><span class="dot" style="background:#b06fc4"></span><span class="stxt">🏳️‍🌈 โปรโมชั่น — Pride Month</span><span class="rule"></span></div>`;
+  document.getElementById("viewPride").innerHTML=note+head+`<div class="grid">`+PRIDE.map(cardHTML).join("")+`</div>`;
+}
+let view="flow";
+function setView(v){view=v;tabFlow.classList.toggle("on",v==="flow");tabCat.classList.toggle("on",v==="cat");tabPride.classList.toggle("on",v==="pride");viewFlow.classList.toggle("hide",v!=="flow");viewCat.classList.toggle("hide",v!=="cat");viewPride.classList.toggle("hide",v!=="pride");doSearch();}
+function doSearch(){
+  const q=document.getElementById("q").value.trim().toLowerCase();const root=view==="flow"?viewFlow:(view==="pride"?viewPride:viewCat);let any=false;
+  root.querySelectorAll("[data-t]").forEach(el=>{const hit=!q||el.dataset.t.includes(q);el.classList.toggle("hide",!hit);if(hit)any=true;});
+  if(view==="cat"||view==="pride"){root.querySelectorAll(".sec").forEach(sec=>{let n=sec.nextElementSibling,show=false;while(n&&!n.classList.contains("sec")){if(!n.classList.contains("hide"))show=true;n=n.nextElementSibling;}sec.classList.toggle("hide",!show);});}
+  document.getElementById("empty").classList.toggle("hide",any);
+}
+/* ===== ใบเสนอราคา (quote builder) ===== */
+let QUOTE=[],toastT;
+function quoteTotal(){return QUOTE.reduce((a,b)=>a+(b.pr||0),0);}
+function addQ(nm,pr){QUOTE.push({nm:nm,pr:pr||0});renderQuote();toast("✓ เพิ่มลงใบเสนอราคาแล้ว");}
+function rmQ(i){QUOTE.splice(i,1);renderQuote();}
+function clearQ(){QUOTE=[];renderQuote();}
+function renderQuote(){
+  const n=QUOTE.length,tot=quoteTotal(),dock=document.getElementById("qdock");
+  dock.classList.toggle("hide",n===0);
+  dock.innerHTML=`<span>🧾 ใบเสนอราคา · ${n} รายการ</span><span class="qt">รวม ${baht(tot)} บาท&nbsp;▸</span>`;
+  document.getElementById("qlist").innerHTML=n?QUOTE.map((q,i)=>`<div class="qrow"><span class="qn">${q.nm}</span><span class="qp">${baht(q.pr)}</span><button class="qx" onclick="rmQ(${i})">✕</button></div>`).join(""):`<div class="qempty">ยังไม่มีรายการ — กดปุ่ม ➕ ที่ราคาที่ต้องการ</div>`;
+  document.getElementById("qtotal").innerHTML=`รวมทั้งหมด<b>${baht(tot)} บาท</b>`;
+}
+function toggleQ(){const p=document.getElementById("qpanel"),m=document.getElementById("qmask"),open=p.classList.contains("hide");p.classList.toggle("hide",!open);m.classList.toggle("hide",!open);}
+function copyQ(){
+  if(!QUOTE.length){toast("ยังไม่มีรายการ");return;}
+  const lines=["🧾 de Pry Clinic — ใบเสนอราคา",""];
+  QUOTE.forEach(q=>lines.push(`• ${q.nm}  ${baht(q.pr)} บาท`));
+  lines.push("","💰 รวมทั้งหมด "+baht(quoteTotal())+" บาท","","de Pry Clinic · LINE @depryclinic");
+  const txt=lines.join("\n");
+  const done=()=>toast("📋 คัดลอกแล้ว — วางในไลน์ได้เลย");
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,()=>fallbackCopy(txt,done));}
+  else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,cb){const t=document.createElement("textarea");t.value=txt;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy");cb();}catch(e){toast("คัดลอกไม่ได้ — กดค้างเพื่อก๊อปปี้");}document.body.removeChild(t);}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),1500);}
+
+renderCat();renderFlow();renderPride();renderQuote();
+document.getElementById("q").addEventListener("input",doSearch);
+</script>
+</body>
+</html>
